@@ -5,23 +5,27 @@ REPO_URL="${AT_SKILLS_REPO_URL:-https://github.com/AMIRTHRI/AT-SKILLs.git}"
 BRANCH="${AT_SKILLS_BRANCH:-main}"
 ROOT="${AT_SKILLS_HOME:-${HOME}/.agents/skills}"
 TMP=""
-RED=$'\033[38;2;255;35;35m'
 RESET=$'\033[0m'
 
 label() {
-  printf '\n%s╭──────────────────────────────────────────────╮%s\n' "$RED" "$RESET"
-  printf '%s│ AT | PROGRAMMER : AMIR TAHERI                │%s\n' "$RED" "$RESET"
-  printf '%s╰──────────────────────────────────────────────╯%s\n' "$RED" "$RESET"
-  printf '%sGitHub: https://github.com/AMIRTHRI/AT-SKILLs%s\n' "$RED" "$RESET"
+  printf '\n\033[38;2;255;30;30m╭──────────────────────────────────────────────╮%s\n' "$RESET"
+  printf '\033[38;2;255;30;30m│ AT | PROGRAMMER : AMIR TAHERI                │%s\n' "$RESET"
+  printf '\033[38;2;255;30;30m╰──────────────────────────────────────────────╯%s\n' "$RESET"
+  printf '\033[38;2;255;30;30mGitHub: https://github.com/AMIRTHRI/AT-SKILLs%s\n' "$RESET"
 }
 bar() {
-  local percent="$1" width=28 filled i
+  local percent="$1" width=28 filled i red
   filled=$((percent * width / 100))
-  printf '\r%s[' "$RED"
+  printf '\r['
   for ((i=0; i<width; i++)); do
-    if ((i < filled)); then printf '█'; else printf '░'; fi
+    if ((i < filled)); then
+      red=$((105 + (150 * i / (width - 1))))
+      printf '\033[38;2;%d;0;0m█' "$red"
+    else
+      printf '\033[38;2;75;25;25m░'
+    fi
   done
-  printf '] %3d%%%s' "$percent" "$RESET"
+  printf '%s] %3d%%' "$RESET" "$percent"
 }
 step() { bar "$1"; printf '  %s\n' "$2"; }
 cleanup() { [ -z "$TMP" ] || rm -rf "$TMP"; }
