@@ -1,12 +1,22 @@
-# AT GITHUB INTELLIGENCE
+# AT GitHub Intelligence
 
-**Skill ID:** `at-github-intelligence`  
-**Owner:** PROGRAMMER : AMIR TAHERI  
-**Brand:** AT  
-**Version:** 1.0.0
+Skill فارسی‌محور برای کشف و تحلیل مستندمحور مخازن و ابزارهای GitHub، مقایسه، راهنمای نصب و اجرا، بررسی امنیت و سلامت حساب، و تهیه گزارش.
 
-Evidence-driven GitHub discovery, repository inspection, developer-tool research, ranking, installation verification, security review, project comparison, and authorized account engineering.
+## نصب
+پوشه `AT-GITHUB-INTELLIGENCE` را به‌عنوان Skill در محیط سازگار اضافه کنید یا فایل ZIP را استخراج کرده و `SKILL.md` را در مسیر Skills قرار دهید. نام بسته `at-github-intelligence` است.
 
-Read `SKILL.md` first. The `references/` folder contains operational playbooks; `templates/` contains reusable report formats; `assets/at_identity.md` defines project branding.
+## محتویات
+- `SKILL.md`: دستورالعمل اصلی
+- `references/`: روش جستجو، تحلیل، رتبه‌بندی، نصب، امنیت، API، Git و گزارش
+- `templates/`: چهار قالب گزارش
+- `branding/`: هویت متنی و SVG مستقل برای deliverableهای AT
+- `installers/`: نصب‌کننده‌های Windows، macOS، Linux و Termux
+- `app/`: انتخاب‌گر مهارت‌ها با شماره و منوی تعاملی
 
-This package does not contain credentials and does not grant permissions. Actual capabilities depend on the connected GitHub authorization and available tools.
+## محدودیت‌ها
+جستجوی GitHub پوشش کامل و قطعی کل سایت را تضمین نمی‌کند. دسترسی account-based تابع مجوزهای احراز هویت است. آمار و نسخه‌ها متغیرند و باید با تاریخ ثبت شوند. دستورات نصب در بسته نمونه‌اند و وضعیت آزموده‌شدن باید در هر گزارش ذکر شود.
+
+پاسخ پیش‌فرض فارسی است و technical terms انگلیسی حفظ می‌شوند. برند فقط برای خروجی‌های تولیدشده استفاده می‌شود.
+
+## نصب و اجرا
+جزئیات پلتفرم در `installers/README.md` است. نصب‌کننده‌ها مهارت‌های موجود در `skills/` را فهرست می‌کنند و در هر اجرا منوی شماره‌دار می‌آورند. مسیر یا نام repository برای self-update از `AT_GITHUB_REPOSITORY` خوانده می‌شود؛ پیش‌فرض `AMIRTHRI/AT-GITHUB-INTELLIGENCE` است و قابل تغییر است.

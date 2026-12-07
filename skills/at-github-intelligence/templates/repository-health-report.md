@@ -1,12 +1,17 @@
-# Repository Health Report
+# AT GitHub Intelligence — Repository Health
+**PROGRAMMER : AMIR TAHERI** | **حساب:** AMIRTHRI | **تاریخ:**
 
-- Repository / visibility / default branch:
-- Review date and scope:
-- Health: EXCELLENT / HEALTHY / NEEDS IMPROVEMENT / AT RISK / INCOMPLETE / INSUFFICIENT DATA
-- Confidence and evidence coverage:
-- README / source / manifests / tests / CI / license / security policy:
-- Dependencies and advisories:
-- Maintenance and releases:
-- Critical findings:
-- Prioritized improvements:
-- Not inspected / unknown:
+**Scope/access:** مجاز، read-only، منابع/API، موارد غیرقابل‌دسترسی.
+
+| معیار | مقدار | تعریف/بازهٔ زمانی | منبع | confidence |
+|---|---|---|---|---|
+| Repository count | | public / accessible جدا | | |
+| Archived/fork | | | | |
+| Last activity | | | | |
+| Releases/CI | | | | |
+| License/security signals | | | | |
+
+## یافته‌ها و اقدام‌های پیشنهادی
+شواهد، اثر و اولویت؛ هیچ تغییری در GitHub انجام نشده.
+## پوشش و محدودیت‌ها
+Pagination، permission، rate limit، تاریخ و موارد نامعلوم.

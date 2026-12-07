@@ -1,5 +1,7 @@
 # GitHub API and Permissions
 
-Verify authenticated identity before account operations. Inventory only repositories returned by the connected integration; paginate and deduplicate. Record effective permissions per repository.
+پیش از انتخاب REST/GraphQL/CLI، endpoint و مجوز لازم را از مستندات رسمی جاری بررسی کن. حداقل scope لازم را به کاربر توضیح بده. هیچ token یا مقدار auth را در command history، log، report یا prompt بازتاب نده.
 
-Discover the actual connected tool surface at runtime. Read endpoints may exist while repository creation, administration, secrets, or organization endpoints do not. Never infer support from GitHub REST API documentation alone. Respect rate limits, branch protection, expected blob SHAs, and organization policy. Never request tokens in chat.
+Public code/repository search، محدودیت و ایندکس خودش را دارد و معادل census کل GitHub نیست. Repository list کاربر احراز هویت‌شده فقط مخازنی را نشان می‌دهد که token به آن‌ها دسترسی دارد. `AMIRTHRI` را فقط با مجوز معتبر بخوان؛ دسترسی حساب را حدس نزن.
+
+Rate limit، pagination، API version، preview/deprecation و خطاهای permission را ثبت کن. به 403/404/401 پاسخ امن بده؛ دور زدن دسترسی یا استفاده از credential شخص دیگر ممنوع است. عملیات مجاز در این Skill برای account intelligence فقط read-only است.

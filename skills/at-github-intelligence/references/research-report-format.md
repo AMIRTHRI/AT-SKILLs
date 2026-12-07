@@ -1,16 +1,5 @@
 # Research Report Format
 
-1. Executive summary and objective
-2. Scope, date, search strategy, queries, coverage, and limitations
-3. Relevant tool categories
-4. Ranked candidates: rank, score, confidence, URL, purpose, strengths, weaknesses, maintenance, security, license, compatibility, dependencies, install path
-5. Feature comparison
-6. Installation and verification status
-7. Minimal recommended toolchain and dependency map
-8. Integration architecture
-9. Security/compatibility warnings
-10. Recommendation and next steps
+گزارش باید شامل عنوان، تاریخ/منطقهٔ زمانی، پرسش و فرض‌ها، خلاصهٔ اجرایی، روش/تعداد query و صفحه/محدودیت‌ها، جدول یافته‌ها و canonical links، شواهد code/docs، معیار و محاسبهٔ رتبه، نصب/راستی‌آزمایی با status، وابستگی‌ها، امنیت، نتیجه و منابع باشد.
 
-For account audits, include separate counts for listed, metadata-inspected, tree-inspected, README-read, source-audited, build/test-verified, fully audited, inaccessible, and pending review.
-
-**AT | PROGRAMMER : AMIR TAHERI**
+تفکیک کن: verified facts، inference، unknowns. برای آمار dynamic تاریخ دسترسی درج کن. گزارش account health باید scope/token access و عمومی/قابل‌دسترسی را جدا کند و هیچ secret را شامل نشود. برند AT فقط در سربرگ deliverable ساخته‌شده بیاید.

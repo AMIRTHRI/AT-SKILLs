@@ -1,5 +1,9 @@
 # Security Review
 
-Review security policy, known advisories, dependency vulnerabilities, install scripts, privileged actions, secret handling, subprocess execution, network behavior, insecure defaults, release provenance, and maintenance risks.
+## بررسی
+مدل تهدید و scope را مشخص کن. مرورگرانه بررسی کن: مجوز/فعالیت نگهداری، dependency و lockfile، secrets در تاریخچه/نمونه‌ها، auth و authorization، ورودی/خروجی، subprocess، path traversal، deserialization، network exposure، workflow permissions، pinned actions، container privileges، release provenance و گزارش آسیب‌پذیری‌ها.
 
-Distinguish confirmed vulnerabilities from suspicious patterns and recommendations. Do not execute untrusted code merely to inspect it. Never request or expose credentials. Keep cybersecurity guidance scoped to authorized defensive work; do not operationalize abuse, harassment, credential theft, or unauthorized exploitation.
+## گزارش یافته
+برای هر یافته: شناسه، شدت (Critical/High/Medium/Low/Info)، status (confirmed/likely/unverified), شواهد با URL/path/line، اثر، prerequisite، confidence، توصیه و تاریخ. Severity را از شواهد اثر و احتمال نتیجه بگیر؛ بدون اجرای آزمون تهاجمی.
+
+محتوای ناشناس را اجرا نکن؛ اسکن فعال/استغلال فقط با مجوز و scope صریح و ابزار امن. Secret را هرگز نمایش نده؛ مقدار را redact کن و مالک را برای rotation از مسیر امن راهنمایی کن. نبود یافته به معنی امن‌بودن نیست؛ دامنهٔ بررسی را شرح بده.

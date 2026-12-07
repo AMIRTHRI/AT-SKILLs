@@ -39,5 +39,9 @@ Create `skills/<descriptive-skill-id>/SKILL.md`. Add references/templates inside
 
 - `at-github-intelligence` — repository research, analysis, ranking, installation verification, and authorized GitHub engineering.
 
+Every installer run fetches the latest `main` revision before showing a numbered skill menu. Choose one or more numbers, or `A` to install all discovered skills. Windows PowerShell Desktop opens a branded multi-select window and falls back to the numbered prompt if WPF is unavailable. The POSIX installer also supports Termux (install `git` with `pkg install git` first).
+
+Tag a version as `v*` to publish a GitHub Release with the catalog archive; see `.github/workflows/release.yml`.
+
 **Creator:** PROGRAMMER : AMIR TAHERI  
 **Brand:** AT

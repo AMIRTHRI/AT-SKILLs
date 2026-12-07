@@ -58,10 +58,28 @@ done
 [ "$COUNT" -gt 0 ] || { echo 'No installable SKILL.md found.' >&2; exit 5; }
 step 48 "Discovered $COUNT skill package(s)"
 
+mapfile -t SKILLS < <(find "$CAT" -mindepth 2 -maxdepth 2 -type f -name SKILL.md -print | sort)
+printf '\nAvailable skills:\n'
+for i in "${!SKILLS[@]}"; do printf '  %2d. %s\n' "$((i + 1))" "$(basename "$(dirname "${SKILLS[$i]}")")"; done
+printf '   0. Exit\n'
+read -r -p 'Choose number(s), comma-separated, or A for all: ' SELECTION
+[[ "$SELECTION" != "0" ]] || exit 0
+SELECTED=()
+if [[ "$SELECTION" =~ ^[Aa]$ ]]; then
+  SELECTED=("${SKILLS[@]}")
+else
+  IFS=',' read -r -a PICKS <<< "$SELECTION"
+  for pick in "${PICKS[@]}"; do
+    pick="${pick//[[:space:]]/}"
+    [[ "$pick" =~ ^[0-9]+$ ]] && ((pick >= 1 && pick <= ${#SKILLS[@]})) || { echo "Invalid choice: $pick" >&2; exit 8; }
+    SELECTED+=("${SKILLS[$((pick - 1))]}")
+  done
+fi
+[[ "${#SELECTED[@]}" -gt 0 ]] || { echo 'No skills selected.'; exit 0; }
+
 DONE=0
-for src in "$CAT"/*; do
-  [ -d "$src" ] || continue
-  [ -s "$src/SKILL.md" ] || continue
+for skill_file in "${SELECTED[@]}"; do
+  src="$(dirname "$skill_file")"
   name="$(basename "$src")"
   dest="$ROOT/$name"
   stage="$ROOT/.${name}.staging.$$"

@@ -1,9 +1,16 @@
 # GitHub Search Playbook
 
-1. Translate the request into an outcome, environment, constraints, and domain.
-2. Build query families: exact feature, synonyms, implementation/language, ecosystem, alternatives, and dependencies.
-3. Search repository metadata and code separately; code search may have index and permission limits.
-4. Paginate until exhausted or a documented cap; record query, pages, result count, and timestamp.
-5. Deduplicate forks, mirrors, renamed projects, and archived copies.
-6. Expand high-value candidates through dependencies, topics, maintainers, releases, and references.
-7. Never claim an exhaustive scan of all GitHub.
+## طراحی جستجو
+نیاز را به کارکرد، ورودی/خروجی، زبان/پلتفرم، مجوز و محدودیت تبدیل کن. دست‌کم queryهای مستقل برای عبارت دقیق، مترادف‌ها، زبان، topic و جایگزین‌ها بساز. از qualifiers رسمی GitHub (مانند `language:`, `topic:`, `stars:`, `license:`, `archived:false`) فقط وقتی استفاده کن که به هدف مربوط باشند.
+
+## صفحه‌بندی و پوشش
+از رابط/API مجاز استفاده کن؛ `page`/cursor را تا صفحهٔ آخر یا سقف مستندشده بخوان. `per_page` سقف سرویس را رعایت کن. خطاهای `403`, `429`, timeout و نرخ درخواست را ثبت و backoff کن؛ سقف را دور نزن. Deduplicate با `owner/name` و حفظ queryهای منطبق.
+
+## ثبت روش
+برای هر query: عبارت، فیلتر، زمان (UTC)، صفحه‌های خوانده‌شده، تعداد خام/یکتا، ابزار/API، و خطا/سقف. در گزارش بنویس: «این فهرست حاصل از N query و M صفحه در [زمان] است؛ نتایج GitHub کامل/جامع تضمین نمی‌شوند» و علت‌های محدودیت را ذکر کن.
+
+## فحص نامزد
+تأكد من canonical URL, owner, visibility/access, archived status, last push (مع تاریخ), license، default branch، release، README و manifest. جستجوی كود با match نادر را پوشش کامل کد تلقی نکن.
+
+## فصل عام/حساب
+جستجوی عمومی و repositories التي يستطيع الحساب الوصول إليها مساران منفصلان. برای حساب `AMIRTHRI` تنها با مجوز مجاز و read-only کار کن؛ scope ناکافی را دقیقاً گزارش کن. تعداد مخازن خصوصی/عمومی را فقط از endpoint پاسخ‌داده‌شده و با تعریف روشن استخراج کن.

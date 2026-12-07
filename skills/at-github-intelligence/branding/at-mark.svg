@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180" role="img" aria-labelledby="title desc">
+  <title id="title">AT GitHub Intelligence</title>
+  <desc id="desc">AT red gradient identity with programmer signature</desc>
+  <defs><linearGradient id="at-red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b6b"/><stop offset="1" stop-color="#a80018"/></linearGradient></defs>
+  <rect width="640" height="180" rx="20" fill="#111318"/>
+  <text x="32" y="110" font-family="Segoe UI, Arial, sans-serif" font-size="88" font-weight="800" fill="url(#at-red)">AT</text>
+  <text x="182" y="72" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" fill="#fff">GITHUB INTELLIGENCE</text>
+  <text x="184" y="112" font-family="Segoe UI, Arial, sans-serif" font-size="18" letter-spacing="1" fill="#d6d6d6">PROGRAMMER : AMIR TAHERI</text>
+</svg>

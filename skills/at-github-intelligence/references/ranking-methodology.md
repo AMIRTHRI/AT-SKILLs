@@ -1,13 +1,16 @@
 # Ranking Methodology
 
-Default score (0–100):
-- Relevance: 20
-- Maturity/implementation: 15
-- Maintenance: 15
-- Documentation: 10
-- Security/dependency health: 15
-- Installation/usability: 10
-- Compatibility: 10
-- Ecosystem/integration: 5
+وزن‌ها را با اولویت کاربر تعیین کن و مجموع را به 100 برسان. اگر کاربر معیار نداد، از پیش‌فرض استفاده کن:
 
-Score only dimensions supported by evidence. Report confidence/coverage and unknowns; do not convert missing data into a high score. Adapt weights for security-critical, production, learning, lightweight, or platform-specific goals and explain the adjustment. Popularity is context only. Include rationale, strengths, weaknesses, maintenance, license, compatibility, and security notes.
+| معیار | وزن |
+|---|---:|
+| تطبیق قابلیت با نیاز | 25 |
+| قابلیت نصب و اجرا/سازگاری | 20 |
+| امنیت و نگهداری | 20 |
+| کیفیت مستندات و آزمون | 15 |
+| مجوز و شفافیت وابستگی | 10 |
+| جامعه و اکوسیستم | 10 |
+
+به هر معیار امتیاز 0–5 بده؛ هر امتیاز باید evidence و confidence (بالا/متوسط/پایین) داشته باشد. وزن‌دار: `Σ(weight × score / 5)`. دادهٔ ناموجود را `N/A` ثبت کن و وزن موجود را normalize کن؛ پوشش کم را با confidence پایین‌تر نشان بده. برای tie، نیاز اصلی، امنیت، سپس سهولت اجرا را ملاک کن.
+
+رتبه نشان‌دهندهٔ تناسب با نیاز مشخص است، نه کیفیت مطلق. تاریخ داده و محدودیت صفحه‌بندی/دسترسی را کنار جدول درج کن. امتیازهای کمی بدون شواهد ممنوع.
