@@ -1,0 +1,11 @@
+{
+  "name": "AT-SKILLs",
+  "brand": "AT",
+  "creator": "PROGRAMMER : AMIR TAHERI",
+  "github": "https://github.com/AMIRTHRI/AT-SKILLs",
+  "skill_discovery": "skills/*/SKILL.md",
+  "installers": [
+    "install.sh",
+    "install.ps1"
+  ]
+}
