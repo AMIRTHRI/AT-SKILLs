@@ -28,7 +28,7 @@ Create `skills/<descriptive-skill-id>/SKILL.md`. Add references/templates inside
 
 ## Design
 
-- CLI-only installer for Linux, macOS, and Windows PowerShell.
+- Numbered CLI installer for Linux and macOS; branded WPF selector with numbered terminal fallback on Windows PowerShell.
 - Red progress indicator on terminal; truecolor red on POSIX and native progress UI on Windows.
 - Stages each skill before replacement.
 - No administrator/root requirement.
